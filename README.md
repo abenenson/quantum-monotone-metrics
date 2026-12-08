@@ -1,5 +1,7 @@
 # Finite quantum monotone metrics in Lean
 
+[![Lean CI](https://github.com/abenenson/quantum-monotone-metrics/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/abenenson/quantum-monotone-metrics/actions/workflows/lean.yml)
+
 This library formalizes the finite classification of quantum monotone metrics in both directions. `PetzClassification.normalizedMetricEquivResponse` is a Lean equivalence between normalized monotone metric families and positive, normalized, symmetric operator-monotone responses. [Classification](QuantumMonotoneMetrics/Classification.lean)
 
 Petz and Sudár classified the monotone metrics on faithful states, with traceless Hermitian tangents, by symmetric operator monotone functions (*Geometries of quantum states*, 1996, §IV), completing a programme of Morozova and Chentsov. Petz gave the corresponding classification on the full matrix space in *Monotone metrics on matrix spaces* (1996). [Petz](https://doi.org/10.1016/0024-3795(94)00211-8) · [Petz and Sudár](https://doi.org/10.1063/1.531535)
