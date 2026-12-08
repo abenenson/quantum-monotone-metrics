@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: If you use this Lean formalization, please cite the software and the original mathematical result.
+type: software
+title: Finite Quantum Monotone Metrics in Lean
+version: '1.0.0'
+authors:
+  - family-names: Benenson
+    given-names: Adam
+repository-code: https://github.com/abenenson/quantum-monotone-metrics
+license: Apache-2.0
+references:
+  - type: article
+    title: Geometries of quantum states
+    authors:
+      - family-names: Petz
+        given-names: Dénes
+      - family-names: Sudár
+        given-names: Csaba
+    journal: Journal of Mathematical Physics
+    year: 1996
+    doi: 10.1063/1.531535
+  - type: article
+    title: Monotone metrics on matrix spaces
+    authors:
+      - family-names: Petz
+        given-names: Dénes
+    journal: Linear Algebra and its Applications
+    year: 1996
+    doi: 10.1016/0024-3795(94)00211-8

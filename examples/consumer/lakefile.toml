@@ -1,0 +1,13 @@
+name = "quantum-monotone-metrics-client"
+defaultTargets = ["Consumer"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "quantum-monotone-metrics"
+path = "../.."
+
+[[lean_lib]]
+name = "Consumer"

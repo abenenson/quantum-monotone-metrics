@@ -1,0 +1,26 @@
+name = "quantum-monotone-metrics"
+version = "1.0.0"
+defaultTargets = ["QuantumMonotoneMetrics"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "Physlib"
+git = "https://github.com/leanprover-community/physlib"
+rev = "af04d60bcd7618af849ff511e0a19d77f709937e"
+
+[[require]]
+name = "cencov-petz"
+git = "https://github.com/abenenson/cencov-petz.git"
+rev = "8f758c5bd7600c80505df826c45686a8cfe8b7ec"
+
+[[lean_lib]]
+name = "QuantumMonotoneMetrics"
+roots = ["QuantumMonotoneMetrics", "QuantumMonotoneMetrics.Examples"]
