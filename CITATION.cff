@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: If you use this Lean formalization, please cite the software and the original mathematical result.
 type: software
 title: Finite Quantum Monotone Metrics in Lean
-version: '1.0.0'
+version: '1.1.0'
 authors:
   - family-names: Benenson
     given-names: Adam
@@ -27,3 +27,19 @@ references:
     journal: Linear Algebra and its Applications
     year: 1996
     doi: 10.1016/0024-3795(94)00211-8
+  - type: article
+    title: Sufficient Statistic and Recoverability via Quantum Fisher Information
+    authors:
+      - family-names: Gao
+        given-names: Li
+      - family-names: Li
+        given-names: Haojian
+      - family-names: Marvian
+        given-names: Iman
+      - family-names: Rouzé
+        given-names: Cambyse
+    journal: Communications in Mathematical Physics
+    year: 2024
+    volume: 405
+    doi: 10.1007/s00220-024-05053-z
+    url: https://arxiv.org/abs/2302.02341v1
