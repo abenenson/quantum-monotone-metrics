@@ -1,7 +1,9 @@
 import QuantumMonotoneMetrics
 import QuantumMonotoneMetrics.Examples
+import QuantumMonotoneMetrics.FlagIsometry
+import QuantumMonotoneMetrics.Recovery
 
-/-! # An external consumer of the classification and examples -/
+/-! # An external consumer of the classification, examples and recovery theorems -/
 
 open scoped MatrixOrder ComplexOrder
 open QuantumMonotoneMetrics PetzClassification PetzFullMetricFormula
@@ -79,6 +81,17 @@ private theorem mixedTangent_matrix :
   fin_cases i <;> fin_cases j <;>
     norm_num [Matrix.diagonal_apply, Matrix.single_apply, Complex.star_def, sub_eq_add_neg]
 
+open FaithfulRecovery PetzMetricConverse in
+example :
+    let Y := mapTangent channel mixedTangent
+    let E := mixedTangent - mapTangent
+      (recoveryChannel channel exampleQubit.property.1 output_posDef) Y
+    E.val.val.traceNorm ^ 2 ≤ metricForm Real.sqrt exampleQubit E E ∧
+      metricForm Real.sqrt exampleQubit E E ≤
+        metricForm Real.sqrt exampleQubit mixedTangent mixedTangent -
+          metricForm Real.sqrt (mapFaithful channel exampleQubit output_posDef) Y Y :=
+  tangent_recovery_defect channel exampleQubit output_posDef mixedTangent
+
 example (G : MonotoneMetricFamily)
     (hNorm : G.g binaryUniform binaryDifference binaryDifference = 4) :
     G.g (diagonalFaithful (binarySimplex (2 / 3) (by norm_num) (by norm_num)))
@@ -116,3 +129,25 @@ example (G : MonotoneMetricFamily)
   change (∑ i, ∑ j, f i j) = _
   simp only [Fin.sum_univ_two, h₀₀, h₀₁, h₁₀, h₁₁]
   ring
+
+section BKMRecovery
+
+open Set FaithfulRecovery PetzFlagIsometry PetzKuboMori
+open scoped Matrix.Norms.L2Operator
+
+private noncomputable def attach : CPTPMap (Fin 2) (Fin 2 × Fin 2) ℂ :=
+  prepare binaryUniform
+
+example (ρ : ℝ → FaithfulDensity (Fin 2)) (X : ℝ → Tangent (Fin 2))
+    {a b o : ℝ} (ho : o ∈ Ioo a b)
+    (hd : ∀ t ∈ Ioo a b, HasDerivAt (fun s ↦ (ρ s).val) (X t).val.val t) :
+    ∀ t ∈ Ioo a b, (recoveryChannel attach (ρ o).property.1
+      (prepare_posDef binaryUniform (ρ o))).map (attach.map (ρ t).val) = (ρ t).val := by
+  have hτ (t : ℝ) (_ : t ∈ Ioo a b) : (attach.map (ρ t).val).PosDef :=
+    prepare_posDef binaryUniform (ρ t)
+  apply (BKMFisherFamily.fisher_preservation_iff_reference_recovery attach ρ X ho hτ hd).mp
+  intro t ht
+  simp only [BKMFisherFamily.metricForm_eq_kuboMoriMetric]
+  exact (metric_flag_sq kuboMoriMetric.val binaryUniform (ρ t) (X t)).symm
+
+end BKMRecovery

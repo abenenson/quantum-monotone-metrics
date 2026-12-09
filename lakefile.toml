@@ -1,5 +1,5 @@
 name = "quantum-monotone-metrics"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["QuantumMonotoneMetrics"]
 allowNonModules = true
 
@@ -23,4 +23,4 @@ rev = "8f758c5bd7600c80505df826c45686a8cfe8b7ec"
 
 [[lean_lib]]
 name = "QuantumMonotoneMetrics"
-roots = ["QuantumMonotoneMetrics", "QuantumMonotoneMetrics.Examples"]
+roots = ["QuantumMonotoneMetrics", "QuantumMonotoneMetrics.Examples", "QuantumMonotoneMetrics.Recovery"]

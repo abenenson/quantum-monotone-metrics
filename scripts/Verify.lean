@@ -1,4 +1,5 @@
 import QuantumMonotoneMetrics.Examples
+import QuantumMonotoneMetrics.Recovery
 import Mathlib.Tactic.Linter.Lint
 import Lean.Util.CollectAxioms
 
